@@ -14,6 +14,7 @@ const RADIUS = 8;
 const PAD = 12;
 const ACCENT = 3;
 const MIN_HIT = 44;
+export const STATUS_TILE_TEST_ID = 'status-tile';
 
 const styles = StyleSheet.create({
   head: { alignItems: 'center', flexDirection: 'row', gap: 6 },
@@ -54,7 +55,7 @@ export const StatusTile = ({ title, icon, status, lines, accentColor, muted = fa
     tileMotionStyle(theme, { interaction: { hovered: state.hovered === true, pressed: state.pressed, focused: state.focused === true }, reduced, interactive, accentColor }),
   ];
   return (
-    <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole={interactive ? 'button' : undefined} disabled={!interactive} style={styleOf} testID={testID} onPress={onPress}>
+    <Pressable accessibilityHint={accessibilityHint} accessibilityLabel={accessibilityLabel} accessibilityRole={interactive ? 'button' : undefined} disabled={!interactive} style={styleOf} testID={testID ?? STATUS_TILE_TEST_ID} onPress={onPress}>
       <View style={styles.head}>
         {icon}
         <Text numberOfLines={1} style={[styles.title, { color: muted ? theme.colors.textSecondary : theme.colors.text }]}>{title}</Text>

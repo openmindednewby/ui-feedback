@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.31.0
+
+- MODC-1 D-850 "console parts to packages": ScoreBar + scorePercentOf (0..1 bar with threshold marker, colours as props), StatusCircle (decorative glyph ring). New parts.
+
 ## 1.30.0
 
 - StatusTile: `muted` greys a tile for a check that cannot run (dashed border, page background, secondary text), still pressable; showcase shows it.

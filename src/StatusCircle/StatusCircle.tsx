@@ -11,15 +11,16 @@ const styles = StyleSheet.create({
 });
 
 export interface StatusCircleProps {
-  glyph: string;
+  glyph?: string;
+  icon?: React.ReactNode;
   color: string;
   size?: number;
   testID?: string;
 }
 
-/** A decorative round status mark: a glyph inside a ring of one colour; the row beside it carries the accessible text. */
-export const StatusCircle = ({ glyph, color, size = DEFAULT_SIZE, testID }: StatusCircleProps): React.ReactElement => (
+/** A decorative round status mark: an icon node or glyph inside a ring of one colour; the row beside it carries the accessible text. */
+export const StatusCircle = ({ glyph, icon, color, size = DEFAULT_SIZE, testID }: StatusCircleProps): React.ReactElement => (
   <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.ring, { borderColor: color, borderRadius: size / 2, height: size, width: size }]} testID={testID}>
-    <Text style={[styles.glyph, { color }]}>{glyph}</Text>
+    {icon !== undefined && icon !== null ? icon : <Text style={[styles.glyph, { color }]}>{glyph ?? ''}</Text>}
   </View>
 );

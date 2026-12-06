@@ -1,5 +1,9 @@
 # Changelog
 
+
+## 1.33.0
+
+- CASE-REDESIGN-1 D-CR1-2 "Shared risk breakdown" + D-CR1-8 "Risk total row": RiskBreakdown (score, 4-band meter, factors folded by tag and group strongest first with show-all, factor count in the heading, no total row, weights as percent), RiskBandMeter, RiskGroupRow, groupRiskFactors/formatWeight helpers. New parts.
 ## 1.31.0
 
 - MODC-1 D-850 "console parts to packages": ScoreBar + scorePercentOf (0..1 bar with threshold marker, colours as props), StatusCircle (decorative glyph ring). New parts.

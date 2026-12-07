@@ -10,6 +10,7 @@ import type { RiskBreakdownLabels, RiskFactorItem } from '../RiskBreakdown/types
 
 const PANEL_WIDTH = 380;
 const SCORE = 85;
+const CAPPED_HEIGHT = 360;
 
 const styles = StyleSheet.create({ row: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 }, panel: { maxWidth: PANEL_WIDTH, width: '100%' } });
 
@@ -46,7 +47,7 @@ export interface RiskBreakdownShowcaseProps {
   theme: FeedbackTheme;
 }
 
-/** Showcase story: a breakdown with more groups than fit, and an empty one. */
+/** Showcase story: a breakdown with more groups than fit, one capped with Close pinned, and an empty one. */
 export const RiskBreakdownShowcase = ({ theme }: RiskBreakdownShowcaseProps): React.ReactElement => {
   const bands = [
     { label: 'showcase.riskBreakdown.band1', color: theme.colors.border },
@@ -59,6 +60,9 @@ export const RiskBreakdownShowcase = ({ theme }: RiskBreakdownShowcaseProps): Re
       <View style={styles.row}>
         <View style={styles.panel}>
           <RiskBreakdown bandLabel="showcase.riskBreakdown.band4" bands={bands} factors={FACTORS} labels={LABELS} score={SCORE} testID="risk-breakdown-full" onClose={() => undefined} onMethodPress={() => undefined} />
+        </View>
+        <View style={styles.panel}>
+          <RiskBreakdown bandLabel="showcase.riskBreakdown.band4" bands={bands} factors={FACTORS} labels={LABELS} maxHeight={CAPPED_HEIGHT} score={SCORE} testID="risk-breakdown-capped" visibleCount={FACTORS.length} onClose={() => undefined} onMethodPress={() => undefined} />
         </View>
         <View style={styles.panel}>
           <RiskBreakdown bandLabel="showcase.riskBreakdown.band1" bands={bands} factors={[]} labels={LABELS} score={0} testID="risk-breakdown-empty" onClose={() => undefined} />

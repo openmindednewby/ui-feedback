@@ -31,9 +31,17 @@ const BANDS = [
 
 const factorsOf = (groupCount: number): RiskFactorItem[] => Array.from({ length: groupCount }, (_, index) => ({ tag: 'Tag', group: `Group ${String(index)}`, detail: 'ZZ', weight: index / groupCount }));
 
-function renderBreakdown(factors: readonly RiskFactorItem[], handlers: { onClose?: () => void; onMethodPress?: () => void } = {}): void {
-  render(<RiskBreakdown bandLabel="High" bands={BANDS} factors={factors} labels={LABELS} score={85} onClose={handlers.onClose ?? jest.fn()} onMethodPress={handlers.onMethodPress} />);
+interface RenderOptions {
+  onClose?: () => void;
+  onMethodPress?: () => void;
+  maxHeight?: number;
 }
+
+function renderBreakdown(factors: readonly RiskFactorItem[], options: RenderOptions = {}): void {
+  render(<RiskBreakdown bandLabel="High" bands={BANDS} factors={factors} labels={LABELS} maxHeight={options.maxHeight} score={85} onClose={options.onClose ?? jest.fn()} onMethodPress={options.onMethodPress} />);
+}
+
+const CAPPED_HEIGHT = 320;
 
 describe('RiskBreakdown', () => {
   it('with eight groups, shows six until show-all is pressed', () => {
@@ -109,5 +117,22 @@ describe('RiskBreakdown', () => {
     renderBreakdown(factors);
 
     expect({ details: screen.getByTestId('risk-breakdown-group-details').textContent, weight: screen.getByTestId('risk-breakdown-group-weight').textContent }).toEqual({ details: 'AA, BB', weight: '90%' });
+  });
+
+  it('with a maxHeight, caps the panel to that height', () => {
+    renderBreakdown(factorsOf(12), { maxHeight: CAPPED_HEIGHT });
+
+    const panel = screen.getByTestId('risk-breakdown');
+
+    expect(panel.style.maxHeight).toBe(`${String(CAPPED_HEIGHT)}px`);
+  });
+
+  it('with many groups expanded, keeps Close and the title outside the scrolling factor list', () => {
+    renderBreakdown(factorsOf(12), { maxHeight: CAPPED_HEIGHT });
+
+    fireEvent.click(screen.getByTestId('risk-breakdown-toggle'));
+
+    const list = screen.getByTestId('risk-breakdown-list');
+    expect({ close: list.contains(screen.getByTestId('risk-breakdown-close')), score: list.contains(screen.getByTestId('risk-breakdown-score')), groups: screen.getAllByTestId('risk-breakdown-group').every((group) => list.contains(group)) }).toEqual({ close: false, score: false, groups: true });
   });
 });

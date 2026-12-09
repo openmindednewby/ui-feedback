@@ -1,6 +1,10 @@
 # Changelog
 
 
+## 1.36.0
+
+- NEW-APPLICANT-1 "New applicant page" package slice: TestTracker (test session applicant steps as list or strip, preview and controls slots, state named in words), TestStepState, TestTrackerLayout, summarizeSteps. New part.
+
 ## 1.33.0
 
 - CASE-REDESIGN-1 D-CR1-2 "Shared risk breakdown" + D-CR1-8 "Risk total row": RiskBreakdown (score, 4-band meter, factors folded by tag and group strongest first with show-all, factor count in the heading, no total row, weights as percent), RiskBandMeter, RiskGroupRow, groupRiskFactors/formatWeight helpers. New parts.

@@ -134,3 +134,6 @@ export { ChangeHighlight } from './LiveState/ChangeHighlight';
 export type { ChangeHighlightProps } from './LiveState/ChangeHighlight';
 export { LiveStateShowcase } from './showcase/LiveState.showcase';
 export type { LiveStateShowcaseProps } from './showcase/LiveState.showcase';
+export * from './TestTracker';
+export { TestTrackerShowcase } from './showcase/TestTracker.showcase';
+export type { TestTrackerShowcaseProps } from './showcase/TestTracker.showcase';

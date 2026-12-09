@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 
 import { ChangeHighlight } from './ChangeHighlight';
 import { LiveIndicator } from './LiveIndicator';
+import { LiveIndicatorVariant } from './LiveIndicatorVariant';
 import { StatusDot } from './StatusDot';
 import { UpdatesPill } from './UpdatesPill';
 
@@ -12,6 +13,22 @@ describe('LiveIndicator', () => {
     const dot = getComputedStyle(screen.getByTestId('live-dot'));
 
     expect({ text: screen.getByTestId('live').textContent, color: dot.backgroundColor }).toEqual({ text: 'Reconnecting', color: 'rgb(2, 2, 2)' });
+  });
+
+  it('with the pill variant, renders 12 px text in a rounded row padded 8 px each side', () => {
+    render(<LiveIndicator isLive liveColor="rgb(1, 1, 1)" liveLabel="Live" offlineColor="rgb(2, 2, 2)" offlineLabel="Reconnecting" pillBackground="rgb(3, 3, 3)" pillRadius="999px" testID="live" variant={LiveIndicatorVariant.Pill} />);
+
+    const row = getComputedStyle(screen.getByTestId('live'));
+
+    expect({ text: getComputedStyle(screen.getByTestId('live-label')).fontSize, radius: row.borderTopLeftRadius, left: row.paddingLeft, right: row.paddingRight, background: row.backgroundColor }).toEqual({ text: '12px', radius: '999px', left: '8px', right: '8px', background: 'rgb(3, 3, 3)' });
+  });
+
+  it('with no variant, keeps the plain look with no radius or padding', () => {
+    render(<LiveIndicator isLive liveColor="rgb(1, 1, 1)" liveLabel="Live" offlineColor="rgb(2, 2, 2)" offlineLabel="Reconnecting" testID="live" />);
+
+    const row = getComputedStyle(screen.getByTestId('live'));
+
+    expect({ text: getComputedStyle(screen.getByTestId('live-label')).fontSize, radius: row.borderTopLeftRadius, left: row.paddingLeft }).toEqual({ text: '13px', radius: '', left: '0px' });
   });
 });
 

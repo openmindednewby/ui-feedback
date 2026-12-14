@@ -120,7 +120,7 @@ export * from './ThresholdMeter';
 export * from './AttentionCard';
 export * from './StatusTile';
 export { ScoreBar, scorePercentOf } from './ScoreBar/ScoreBar';
-export type { ScoreBarColors, ScoreBarProps } from './ScoreBar/ScoreBar';
+export type { ScoreBarColors, ScoreBarLook, ScoreBarProps } from './ScoreBar/ScoreBar';
 export { StatusCircle } from './StatusCircle/StatusCircle';
 export type { StatusCircleProps } from './StatusCircle/StatusCircle';
 export * from './RiskBreakdown';

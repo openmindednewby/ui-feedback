@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { ScoreBar } from '../ScoreBar/ScoreBar';
-import { useUi } from '';
+import { useFeedbackUi as useUi } from '../context/FeedbackUiContext';
 
 /** Showcase story: ScoreBar with an opt-in look (14 px tall, 3 px radius, 1 px edge in the secondary text colour). */
 export const ScoreBarLookShowcase = (): React.ReactElement => {

@@ -4,6 +4,7 @@ import { ChangeHighlight } from './ChangeHighlight';
 import { LiveIndicator } from './LiveIndicator';
 import { LiveIndicatorVariant } from './LiveIndicatorVariant';
 import { StatusDot } from './StatusDot';
+import { StatusDotLook } from './StatusDotLook';
 import { UpdatesPill } from './UpdatesPill';
 
 describe('LiveIndicator', () => {
@@ -39,6 +40,24 @@ describe('StatusDot', () => {
     const node = screen.getByTestId('dot');
 
     expect({ busy: node.getAttribute('data-busy'), text: node.textContent }).toEqual({ busy: 'yes', text: 'In progress' });
+  });
+});
+
+describe('StatusDot look', () => {
+  it('with the tight look, drops the 24 px floor and sets a 16.9 px line', () => {
+    render(<StatusDot dotColor="rgb(1, 1, 1)" label="Live" look={StatusDotLook.Tight} testID="dot" textColor="rgb(3, 3, 3)" />);
+
+    const row = screen.getByTestId('dot');
+
+    expect({ floor: getComputedStyle(row).minHeight, line: getComputedStyle(screen.getByText('Live')).lineHeight }).toEqual({ floor: '0px', line: '16.9px' });
+  });
+
+  it('with no look, keeps the 24 px row floor', () => {
+    render(<StatusDot dotColor="rgb(1, 1, 1)" label="Live" testID="dot" textColor="rgb(3, 3, 3)" />);
+
+    const floor = getComputedStyle(screen.getByTestId('dot')).minHeight;
+
+    expect(floor).toBe('24px');
   });
 });
 

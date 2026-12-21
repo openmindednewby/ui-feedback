@@ -129,6 +129,7 @@ export type { LiveIndicatorPillProps, LiveIndicatorPlainProps, LiveIndicatorProp
 export { LiveIndicatorVariant } from './LiveState/LiveIndicatorVariant';
 export { StatusDot } from './LiveState/StatusDot';
 export type { StatusDotProps } from './LiveState/StatusDot';
+export { StatusDotLook } from './LiveState/StatusDotLook';
 export { UpdatesPill } from './LiveState/UpdatesPill';
 export type { UpdatesPillProps } from './LiveState/UpdatesPill';
 export { ChangeHighlight } from './LiveState/ChangeHighlight';

@@ -1,6 +1,10 @@
 # Changelog
 
 
+## 1.40.0
+
+- ScoreRing: a score as a whole percent inside a full ring (default 96 px, 8 px track), a dash with no score.
+
 ## 1.39.0
 
 - StatusDot: opt-in look StatusDotLook.Tight, no 24 px floor and a 16.9 px line.

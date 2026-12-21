@@ -121,6 +121,8 @@ export * from './AttentionCard';
 export * from './StatusTile';
 export { ScoreBar, scorePercentOf } from './ScoreBar/ScoreBar';
 export type { ScoreBarColors, ScoreBarLook, ScoreBarProps } from './ScoreBar/ScoreBar';
+export { ScoreRing, scoreRingTextOf } from './ScoreRing/ScoreRing';
+export type { ScoreRingColors, ScoreRingProps } from './ScoreRing/ScoreRing';
 export { StatusCircle } from './StatusCircle/StatusCircle';
 export type { StatusCircleProps } from './StatusCircle/StatusCircle';
 export * from './RiskBreakdown';

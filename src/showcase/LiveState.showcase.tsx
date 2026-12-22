@@ -8,6 +8,7 @@ import { DEFAULT_CSS_VAR_NAMES } from '@dloizides/design-tokens';
 import { LiveIndicator } from '../LiveState/LiveIndicator';
 import { LiveIndicatorVariant } from '../LiveState/LiveIndicatorVariant';
 import { StatusDot } from '../LiveState/StatusDot';
+import { StatusDotLook } from '../LiveState/StatusDotLook';
 import { UpdatesPill } from '../LiveState/UpdatesPill';
 
 import type { FeedbackTheme } from '../context/FeedbackUiContext';
@@ -34,6 +35,7 @@ export const LiveStateShowcase = ({ theme, pillRadius = `var(${DEFAULT_CSS_VAR_N
       <StatusDot dotColor={muted} label="showcase.status.queued" testID="status-queued" textColor={text} />
       <StatusDot busy dotColor={live} label="showcase.status.running" testID="status-running" textColor={text} />
       <StatusDot dotColor={bad} label="showcase.status.failed" testID="status-failed" textColor={bad} />
+      <StatusDot dotColor={live} label="showcase.status.running" look={StatusDotLook.Tight} testID="status-running-tight" textColor={text} />
       <UpdatesPill accessibilityHint="showcase.updates.hint" borderColor={live} dotColor={live} label="showcase.updates.label" testID="updates-pill" textColor={text} onPress={() => undefined} />
       <ChangeHighlight active color={theme.colors.background} testID="row-highlight">
         <StatusDot dotColor={muted} label="showcase.status.done" textColor={text} />

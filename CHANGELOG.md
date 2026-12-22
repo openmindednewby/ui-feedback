@@ -1,6 +1,14 @@
 # Changelog
 
 
+## 1.40.0
+
+- ScoreRing: a score as a whole percent inside a full ring (default 96 px, 8 px track), a dash with no score.
+
+## 1.39.0
+
+- StatusDot: opt-in look StatusDotLook.Tight, no 24 px floor and a 16.9 px line.
+
 ## 1.36.0
 
 - NEW-APPLICANT-1 "New applicant page" package slice: TestTracker (test session applicant steps as list or strip, preview and controls slots, state named in words), TestStepState, TestTrackerLayout, summarizeSteps. New part.

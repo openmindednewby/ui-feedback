@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { RunCardButton } from './RunCardButton';
 import { barFraction, splitShorterSteps } from './runGroups';

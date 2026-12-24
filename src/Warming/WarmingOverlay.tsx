@@ -12,10 +12,11 @@
  */
 import React, { useSyncExternalStore } from 'react';
 
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Z_INDEX } from '@dloizides/design-tokens';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi, type FeedbackTheme } from '../context/FeedbackUiContext';
 import { FEEDBACK_TEST_IDS } from '../constants';
 import { getWarmingSnapshot, subscribeWarming } from './warmingStore';

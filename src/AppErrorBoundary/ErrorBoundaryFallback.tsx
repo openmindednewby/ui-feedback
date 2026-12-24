@@ -11,8 +11,9 @@
  */
 import React from 'react';
 
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { ErrorState } from '../ErrorState/ErrorState';
 import type { ErrorBoundaryLabels } from './labels';

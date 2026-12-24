@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { ProgressBar } from '../ProgressBar/ProgressBar';
 import { RunCardButton } from './RunCardButton';

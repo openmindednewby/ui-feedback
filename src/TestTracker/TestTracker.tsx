@@ -1,7 +1,8 @@
 import React from 'react';
 
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { TestTrackerLayout } from './TestTrackerLayout';
 import { TestTrackerStepView } from './TestTrackerStepView';

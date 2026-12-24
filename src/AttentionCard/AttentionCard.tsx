@@ -1,7 +1,9 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Text } from '../theme/Text';
+import { cornerStyle } from '../theme/themeLook';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 
 const RADIUS = 12;
@@ -35,7 +37,7 @@ export interface AttentionCardProps {
 export const AttentionCard = ({ title, heading, status, message, evidence, action, testID }: AttentionCardProps): React.ReactElement => {
   const { theme } = useFeedbackUi();
   return (
-    <View style={[styles.card, { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }]} testID={testID}>
+    <View style={[styles.card, { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.border }, cornerStyle(theme, 'card')]} testID={testID}>
       <Text accessibilityRole="header" style={[styles.title, { color: theme.colors.text }]}>{title}</Text>
       <View style={styles.stack}>
         {heading === undefined ? null : (

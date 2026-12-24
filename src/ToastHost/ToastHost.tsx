@@ -16,11 +16,12 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { Animated, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Animated, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import { createPortal } from 'react-dom';
 
 import { Z_INDEX } from '@dloizides/design-tokens';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { FEEDBACK_TEST_IDS } from '../constants';
 import { ErrorReferenceRow } from '../ErrorReference/ErrorReferenceRow';

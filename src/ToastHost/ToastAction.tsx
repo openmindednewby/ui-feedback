@@ -1,7 +1,8 @@
 import React from 'react';
 
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
+import { Text } from '../theme/Text';
 import { MIN_TOUCH_TARGET } from '../constants';
 
 const ACTION_PADDING_HORIZONTAL = 12;

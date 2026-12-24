@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { RiskBandMeter } from './RiskBandMeter';
 import { RiskGroupRow } from './RiskGroupRow';

@@ -36,6 +36,9 @@ export type {
   FeedbackUiProviderProps as UiProviderProps,
 } from './context/FeedbackUiContext';
 
+export { Text as UiText } from './theme/Text';
+export { cornerStyle, textFontStyle } from './theme/themeLook';
+export type { CornerRole, ThemeCorners, ThemeTypography } from './theme/themeLook';
 export { UiThemeOverride } from './UiThemeOverride';
 export type { UiThemeOverrideProps } from './UiThemeOverride';
 

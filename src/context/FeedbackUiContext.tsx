@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useMemo } from 'react';
 
-import type { CornerRole } from '../theme/themeLook';
+import type { ThemeCorners, ThemeTypography } from '../theme/themeLook';
 
 /**
  * The minimal theme surface the feedback components read. Each consuming app's
@@ -48,9 +48,9 @@ export interface FeedbackTheme {
   semantic: FeedbackThemeSemantic;
   semanticText?: FeedbackThemeSemanticText;
   /** Corners in px of the shared parts by kind of box; an omitted role leaves each part its own corner. */
-  radii?: Partial<Record<CornerRole, number>>;
+  radii?: ThemeCorners;
   /** `textFont` is the font of all shared text; omitted, the parts keep the system font. */
-  typography?: { textFont?: string };
+  typography?: ThemeTypography;
 }
 
 /** Translate function — mirrors the apps' `FM(key, p1?, p2?, p3?)` helper. */

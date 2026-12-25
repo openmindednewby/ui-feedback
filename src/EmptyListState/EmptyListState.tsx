@@ -6,8 +6,10 @@
  */
 import React, { useCallback } from 'react';
 
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
+import { Text } from '../theme/Text';
+import { cornerStyle } from '../theme/themeLook';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { FEEDBACK_TEST_IDS } from '../constants';
 
@@ -79,7 +81,7 @@ export const EmptyListState = ({
           accessibilityHint={t(ctaHintKey as string)}
           accessibilityLabel={t(ctaTextKey as string)}
           accessibilityRole="button"
-          style={[styles.ctaButton, { backgroundColor: primary }]}
+          style={[styles.ctaButton, { backgroundColor: primary }, cornerStyle(theme, 'control')]}
           testID={FEEDBACK_TEST_IDS.emptyListCta}
           onPress={handlePress}
         >

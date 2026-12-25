@@ -8,11 +8,13 @@ import {
   Modal,
   Platform,
   StyleSheet,
-  Text,
+  
   TouchableOpacity,
   View,
 } from 'react-native';
 
+import { Text } from '../theme/Text';
+import { cornerStyle } from '../theme/themeLook';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { DISABLED_OPACITY, MIN_TOUCH_TARGET, MODAL_OVERLAY_COLOR, FEEDBACK_TEST_IDS } from '../constants';
 
@@ -107,12 +109,12 @@ export const ConfirmDialog = ({
 
   const colorStyles = useMemo(
     () => ({
-      dialog: { backgroundColor: theme.colors.surfaceElevated },
+      dialog: { backgroundColor: theme.colors.surfaceElevated, ...cornerStyle(theme, 'card') },
       title: { color: theme.colors.text },
       message: { color: theme.colors.textSecondary },
-      cancelButton: { borderColor: theme.colors.border },
+      cancelButton: { borderColor: theme.colors.border, ...cornerStyle(theme, 'control') },
       cancelButtonText: { color: theme.colors.text },
-      confirmButton: { backgroundColor: confirmFill(theme, destructive) },
+      confirmButton: { backgroundColor: confirmFill(theme, destructive), ...cornerStyle(theme, 'control') },
       confirmButtonText: { color: confirmInk(theme, destructive) },
     }),
     [theme, destructive]

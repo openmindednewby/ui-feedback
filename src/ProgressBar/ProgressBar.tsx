@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { FEEDBACK_TEST_IDS } from '../constants';
 import { clampPercent, MAX_PERCENT, MIN_PERCENT } from './clampPercent';

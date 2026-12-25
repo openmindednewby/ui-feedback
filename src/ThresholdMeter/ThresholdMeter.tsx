@@ -1,7 +1,8 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Text } from '../theme/Text';
 import { semanticScale } from '../CheckStatus/semanticScale';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { meetsThreshold, meterPercent } from './meterScale';

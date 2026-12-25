@@ -4,10 +4,11 @@
  */
 import React from 'react';
 
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
 
+import { Text } from '../theme/Text';
 import type { FeedbackTheme } from '../context/FeedbackUiContext';
 
 // ---------------------------------------------------------------------------

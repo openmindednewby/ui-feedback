@@ -1,9 +1,10 @@
 import React from 'react';
 
-import { Platform, StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, StyleSheet, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
 
+import { Text } from '../theme/Text';
 import { useFeedbackUi } from '../context/FeedbackUiContext';
 import { useCopyToClipboard } from './hooks/useCopyToClipboard';
 import { CopyStatus } from './utils/CopyStatus';
